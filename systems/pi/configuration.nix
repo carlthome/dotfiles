@@ -327,7 +327,6 @@ in
     enable = true;
     interval = "monthly";
     fileSystems = [
-      "/mnt/datasets"
       "/mnt/media"
     ];
   };
