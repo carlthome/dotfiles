@@ -64,11 +64,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1796344338,
-        "narHash": "sha256-MfLuohPq2S5GnVx6A0BGdMhHNvBwpN35sLpe8F1EKg8=",
+        "lastModified": 1796401889,
+        "narHash": "sha256-wngfgI1r2V5zIbmtLZWqxvGHBFxzH2KzaNwJ8FNMc5k=",
         "owner": "nix-community",
         "repo": "crate2nix",
-        "rev": "bd54826cfcac33b918f5b26ad2d16e30099a5c65",
+        "rev": "f61216b6f48dcc846bf56248ab67ca3f08efcdb7",
         "type": "github"
       },
       "original": {
@@ -351,11 +351,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796245313,
-        "narHash": "sha256-D3bmgtUXaKQycqG3gVxwQnjhjlrhA7O0wI9tBjX7AGU=",
+        "lastModified": 1796344925,
+        "narHash": "sha256-VGIVQcE7fvkeKnMTTcZ2BD9f5aRCQ2Moxh5v3aUJ37g=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "b0ad51b6f98f21a4c2c768cdcd66c08af6a42a30",
+        "rev": "2241998e360c5af266a195b78e905f4dba18f5fb",
         "type": "github"
       },
       "original": {
