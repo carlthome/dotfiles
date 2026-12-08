@@ -123,14 +123,13 @@ in
 
   hardware.enableRedistributableFirmware = true;
 
-  # The root filesystem is a small SD card shared with the Nix store, so keep it
-  # from filling up: free space during builds, and keep fewer old generations.
+  # Keep low-space GC for builds and prune old generations less frequently.
   nix.settings = {
     min-free = 2 * 1024 * 1024 * 1024;
     max-free = 8 * 1024 * 1024 * 1024;
   };
-  nix.gc.options = lib.mkForce "--delete-older-than 7d";
-  nix.gc.dates = "Sun *-*-* 03:15:00";
+  nix.gc.options = lib.mkForce "--delete-older-than 14d";
+  nix.gc.dates = "Sun *-*-01..07 03:15:00";
 
   boot = {
     supportedFilesystems.zfs = lib.mkForce false;
