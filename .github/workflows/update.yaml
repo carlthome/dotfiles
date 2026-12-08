@@ -1,3 +1,5 @@
+name: Update flake inputs
+
 on:
   workflow_dispatch:
   schedule:
