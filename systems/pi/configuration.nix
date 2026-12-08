@@ -257,6 +257,9 @@ in
     ];
   };
 
+  # Keep the upload spool in the daemon's existing tmpfs RuntimeDirectory.
+  systemd.services.tailscaled.environment.TS_LOGS_DIR = "/run/tailscale";
+
   services.journald.storage = "volatile";
 
   services.restic.backups.datasets = {
@@ -555,7 +558,7 @@ in
           "textfile"
         ];
         extraFlags = [
-          "--collector.textfile.directory=/var/lib/prometheus-node-exporter/textfile-collector"
+          "--collector.textfile.directory=/run/prometheus-node-exporter/textfile-collector"
         ];
       };
       systemd = {
@@ -581,7 +584,7 @@ in
   systemd.tmpfiles.rules = [
     "d /mnt/cache/restic/datasets 0700 root root -"
     "d /mnt/cache/restic/media 0700 root root -"
-    "d /var/lib/prometheus-node-exporter/textfile-collector 0755 root root -"
+    "d /run/prometheus-node-exporter/textfile-collector 0755 root root -"
   ];
 
   # Collect per-service IO stats from systemd cgroups and expose via node_exporter textfile.
@@ -591,7 +594,7 @@ in
       Type = "oneshot";
       ExecStart = pkgs.writeShellScript "collect-systemd-io" ''
         set -euo pipefail
-        outdir=/var/lib/prometheus-node-exporter/textfile-collector
+        outdir=/run/prometheus-node-exporter/textfile-collector
         tmp=$(mktemp "$outdir/systemd-io.XXXXXX")
         trap 'rm -f "$tmp"' EXIT
         {
