@@ -67,14 +67,13 @@ in
   # Mesa at /run/opengl-driver: headless CI still needs a GL driver to render into Xvfb.
   hardware.graphics.enable = true;
 
-  # Bound both runners together, including builds delegated to nix-daemon. Weights
-  # yield under contention; the quota leaves CPU headroom even during busy CI.
+  # Limit sustained CI load to one core across the runner and Nix builds.
   # MemoryHigh starts reclaim before MemoryMax confines an OOM to this slice.
   systemd.slices.ci = {
     description = "CI runners, kept from starving the services this box exists for";
     sliceConfig = {
       CPUWeight = 10;
-      CPUQuota = "150%";
+      CPUQuota = "100%";
       IOWeight = 10;
       MemoryHigh = "40%";
       MemoryMax = "50%";
