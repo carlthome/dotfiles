@@ -13,7 +13,6 @@ let
     dbaeumer.vscode-eslint
     docker.docker
     esbenp.prettier-vscode
-    github.copilot-chat
     github.github-vscode-theme
     github.vscode-github-actions
     github.vscode-pull-request-github
