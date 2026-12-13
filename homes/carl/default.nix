@@ -14,6 +14,7 @@ home-manager.lib.homeManagerConfiguration {
     overlays = [
       self.overlays.nixpkgs-unstable
       self.overlays.nixpkgs-patches
+      self.overlays.yabridge-bitbridge
     ];
   };
   modules = [
