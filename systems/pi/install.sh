@@ -52,4 +52,12 @@ if [[ -n $slack_url ]]; then
 	sudo chmod 600 etc/nixos/secrets/alertmanager.env
 fi
 
+# Configure nginx virtual host basic auth.
+read -rsp "Enter nginx password (or press Enter to skip): " nginx_password
+if [[ -n $nginx_password ]]; then
+	sudo mkdir -p etc/nixos/secrets
+	htpasswd -b etc/nixos/secrets/nginx-htpasswd nginx "$nginx_password"
+	sudo chmod 600 etc/nixos/secrets/nginx-htpasswd
+fi
+
 echo "Done. Insert the SD card into the Pi and power it on."
