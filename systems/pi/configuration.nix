@@ -712,6 +712,7 @@ in
         subdomain: svc:
         sslConfig
         // {
+          basicAuthFile = "/etc/nixos/secrets/nginx-htpasswd";
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString svc.port}";
             proxyWebsockets = true;
