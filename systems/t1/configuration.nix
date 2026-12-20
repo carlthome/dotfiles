@@ -133,6 +133,11 @@
     };
   };
 
+  # Prevent the NVMe PCIe root port from waking the system during S3 suspend.
+  services.udev.extraRules = ''
+    ACTION=="add", KERNEL=="0000:00:01.1", ATTR{power/wakeup}="disabled"
+  '';
+
   # No swap exists so hibernation is impossible.
   systemd.sleep.settings.Sleep = {
     AllowSuspendThenHibernate = false;
