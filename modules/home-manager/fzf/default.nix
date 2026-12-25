@@ -72,11 +72,11 @@ in
     enable = true;
     tmux.enableShellIntegration = config.programs.tmux.enable;
     defaultOptions = fzfDefaultOpts;
-    fileWidgetCommand = fzfCtrlTCommand;
-    fileWidgetOptions = fzfCtrlTOpts;
-    changeDirWidgetCommand = fzfAltCCommand;
-    changeDirWidgetOptions = fzfAltCOpts;
-    historyWidgetOptions = fzfCtrlROpts;
+    fileWidget.command = fzfCtrlTCommand;
+    fileWidget.options = fzfCtrlTOpts;
+    changeDirWidget.command = fzfAltCCommand;
+    changeDirWidget.options = fzfAltCOpts;
+    historyWidget.options = fzfCtrlROpts;
   };
 
   programs.zsh.initContent = ''
