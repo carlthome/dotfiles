@@ -163,7 +163,7 @@
     lynis
     maple-mono.variable
     mdcat
-    minikube
+    (lib.lowPrio minikube)
     mypy
     ncdu_1
     nettools
