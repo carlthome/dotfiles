@@ -6,8 +6,8 @@ let
     runtimeInputs =
       with pkgs;
       [ lynis ]
-      ++ lib.optionals stdenv.isDarwin [ terminal-notifier ]
-      ++ lib.optionals stdenv.isLinux [ libnotify ];
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [ terminal-notifier ]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [ libnotify ];
   };
 in
 {
