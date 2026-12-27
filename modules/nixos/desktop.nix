@@ -70,6 +70,7 @@
   # Add additional software for all users.
   environment.systemPackages = with pkgs; [
     gnomeExtensions.appindicator
+    lm_sensors
     mission-center
     monitorets
     resources
