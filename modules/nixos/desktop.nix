@@ -71,6 +71,7 @@
   environment.systemPackages = with pkgs; [
     gnomeExtensions.appindicator
     lm_sensors
+    dmidecode
     mission-center
     monitorets
     resources
