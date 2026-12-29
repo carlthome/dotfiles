@@ -108,6 +108,9 @@
   # Enable systemd services to avoid graphics quirks when waking from suspend.
   hardware.nvidia.powerManagement.enable = true;
 
+  # Avoid the NVIDIA framebuffer-console modeset path during suspend/resume.
+  boot.kernelParams = [ "nvidia_drm.fbdev=0" ];
+
   # Tune NVIDIA GPU power settings on boot.
   systemd.services.configure-gpu = {
     description = "Configure GPU power settings";
