@@ -137,7 +137,7 @@
     fantasque-sans-mono
     fd
     fdupes
-    ffmpeg-full
+    ffmpeg
     flamelens
     fx
     gcc
