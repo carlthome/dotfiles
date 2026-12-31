@@ -301,10 +301,16 @@ in
 
   # Backup indexes are regenerable; keep them off the SD card as well.
   systemd.services.restic-backups-datasets = {
-    unitConfig.RequiresMountsFor = [ "/mnt/cache" ];
+    unitConfig = {
+      RequiresMountsFor = [ "/mnt/cache" ];
+      StartLimitIntervalSec = "1d";
+      StartLimitBurst = 5;
+    };
     environment.RESTIC_CACHE_DIR = lib.mkForce "/mnt/cache/restic/datasets";
     environment.GOMAXPROCS = "1";
     serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "15min";
       Nice = 19;
       IOSchedulingClass = "idle";
       MemoryHigh = "768M";
@@ -313,10 +319,16 @@ in
     };
   };
   systemd.services.restic-backups-media = {
-    unitConfig.RequiresMountsFor = [ "/mnt/cache" ];
+    unitConfig = {
+      RequiresMountsFor = [ "/mnt/cache" ];
+      StartLimitIntervalSec = "1d";
+      StartLimitBurst = 5;
+    };
     environment.RESTIC_CACHE_DIR = lib.mkForce "/mnt/cache/restic/media";
     environment.GOMAXPROCS = "1";
     serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "15min";
       Nice = 19;
       IOSchedulingClass = "idle";
       MemoryHigh = "768M";
