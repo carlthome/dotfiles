@@ -87,9 +87,6 @@
   # Auto-build and reload shell.nix in the background.
   services.lorri.enable = true;
 
-  # Provide suggestions of packages to install when a command is not found.
-  programs.command-not-found.enable = true;
-
   # Set Nix daemon to use lower scheduling priority.
   nix.daemonCPUSchedPolicy = "idle";
   nix.daemonIOSchedClass = "idle";
