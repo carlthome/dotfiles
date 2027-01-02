@@ -248,13 +248,13 @@ groups:
           description: "{{ $value | humanizePercentage }} of file descriptors are in use on {{ $labels.instance }}."
 
       - alert: HomeAssistantDown
-        expr: node_systemd_unit_state{name="docker-home-assistant.service",state="active"} != 1
+        expr: node_systemd_unit_state{name="podman-home-assistant.service",state="active"} != 1
         for: 2m
         labels:
           severity: warning
         annotations:
           summary: "Home Assistant down ({{ $labels.instance }})"
-          description: "Home Assistant Docker container is not running on {{ $labels.instance }}."
+          description: "Home Assistant container is not running on {{ $labels.instance }}."
 
       - alert: UpgradeFailed
         expr: node_systemd_unit_state{name="nixos-upgrade.service",state="failed"} == 1
