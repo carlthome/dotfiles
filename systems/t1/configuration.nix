@@ -84,7 +84,6 @@
       zlib
       fuse3
       icu
-      zlib
       nss
       openssl
       curl
